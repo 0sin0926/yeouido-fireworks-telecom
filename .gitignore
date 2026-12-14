@@ -1,0 +1,5 @@
+data/raw/grid250/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.log

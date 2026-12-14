@@ -1,0 +1,21 @@
+{
+ "sectors": 3,
+ "lte": 2,
+ "nr": 1,
+ "rrc": 600,
+ "nr_dl": 0.74,
+ "overhead": 0.2,
+ "se_lte_dl": 1.7,
+ "se_nr_dl": 3.0,
+ "se_lte_ul": 1.0,
+ "se_nr_ul": 1.5,
+ "active": 0.2,
+ "dl_mbps": 1.0,
+ "ul_mbps": 0.5,
+ "share": 0.4,
+ "conc": 0.6,
+ "absorb": 0.5,
+ "r": 300.0,
+ "use_area": true,
+ "on_ratio": 2.0
+}
