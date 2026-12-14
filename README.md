@@ -37,7 +37,7 @@ pip install -r requirements.txt
 | 4 | `predict_fireworks.py 2026-09-05`, `predict_fireworks.py --backtest` | `outputs/predict/` |
 | 5 | `fetch_adm250.py 202606 202607 202609` → `validate_2026.py` | `outputs/validate_2026/` |
 | 6 | `telecom_model.py` | `outputs/telecom/` |
-| 그림 | `make_flowchart.py`, `make_report_figures.py` | `outputs/figures/` |
+| 그림 | `make_flowchart.py`, `make_report_figures.py`, `capture_notebook.py`(노트북 실행 결과 화면 캡처) | `outputs/figures/` |
 
 ## 데이터 출처
 

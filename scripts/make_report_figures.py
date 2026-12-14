@@ -1,10 +1,11 @@
-"""보고서에 넣을 보조 그림을 만든다: 구역 지도, 핵심 코드 화면, 실행 결과 화면.
+"""보고서에 넣을 보조 그림을 만든다: 구역 지도, 핵심 코드 화면.
+(노트북 실행 결과 화면은 scripts/capture_notebook.py)
 
 사용법:
     python3 scripts/make_report_figures.py
 결과: outputs/figures/
 """
-import inspect, json, subprocess, sys
+import inspect, json
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -58,35 +59,6 @@ def code_image(src, path, title, width=96):
     fig.savefig(path, dpi=170, facecolor=fig.get_facecolor()); plt.close(fig)
 
 
-def term_image(text, path, title):
-    """터미널 화면처럼 그린다. 한글(전각)은 2칸, 영문·숫자는 1칸 격자에 놓아 표 열이 맞게 한다."""
-    import unicodedata
-    lines = text.rstrip("\n").split("\n")
-    width = lambda s: sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in s)
-    cols = max(width(s) for s in lines) + 3
-    fs = min(8.5, 10.5 * 72 / (cols * 0.6))                 # 고정폭 글자 1칸 = 글자 크기의 0.6배
-    h = 0.22 * len(lines) + 0.6
-    fig = plt.figure(figsize=(10.5, h)); fig.patch.set_facecolor("#0C0C0C")
-    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 10.5 * 72 / (0.6 * fs)); ax.set_ylim(0, h); ax.axis("off")
-    ax.text(1, h - 0.28, title, color="#4EC9B0", fontsize=9, family=MONO, va="center")
-    for i, ln in enumerate(lines):
-        x, y = 1.0, h - 0.6 - i * 0.22
-        for ch in ln:
-            w = 2 if unicodedata.east_asian_width(ch) in "WF" else 1
-            if ch != " ":
-                ax.text(x + w / 2, y, ch, color="#E5E5E5", fontsize=fs, family=MONO, va="center", ha="center")
-            x += w
-    fig.savefig(path, dpi=170, facecolor=fig.get_facecolor()); plt.close(fig)
-
-
-def run(script):
-    """pandas가 한글 폭을 2칸으로 계산하게 한 뒤 스크립트를 실행하고 출력을 받는다."""
-    code = ("import sys, runpy, pandas as pd; pd.set_option('display.unicode.east_asian_width', True); "
-            f"sys.path.insert(0, 'scripts'); sys.argv = ['{script}']; runpy.run_path('{script}', run_name='__main__')")
-    r = subprocess.run([sys.executable, "-c", code], cwd=b.ROOT, capture_output=True, text=True)
-    return r.stdout
-
-
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     b.set_korean_font()
@@ -96,10 +68,6 @@ def main():
     code_image(inspect.getsource(tm.capacity) + "\n" + inspect.getsource(tm.plan), OUT / "코드3_통신모델.png",
                "telecom_model.py — 차량 1대 수용 인원 N과 구역 × 시각 필요 대수")
     code_image(inspect.getsource(v.calibration), OUT / "코드4_환산비율.png", "validate_2026.py — 새 자료와 기존 자료의 시각별 환산 비율")
-    out = run("scripts/telecom_model.py").split("\n")
-    term_image("\n".join(out[:15]), OUT / "실행1_통신모델.png", "$ python3 scripts/telecom_model.py   (앞부분)")
-    out = run("scripts/validate_2026.py").split("\n")
-    term_image("\n".join(out[:5]), OUT / "실행2_사후검증.png", "$ python3 scripts/validate_2026.py   (앞부분)")
     print("저장:", sorted(p.name for p in OUT.iterdir()))
 
 
